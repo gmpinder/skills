@@ -14,7 +14,7 @@ Bootstraps or audits a repo's per-path skill set so the skills mirror the code: 
 - `AGENTS.md`: a "Keeping skills in sync" section and a short path → skill routing table.
 - `skill-index` (optional): reverse map, symbol → every skill citing it.
 
-The skill orchestrates and delegates every skill body to a `skills-editor` agent, which researches through `explore` subagents.
+The skill orchestrates: every skill body is written by delegated subagent runs that research the target code first.
 
 ### Install
 
@@ -34,11 +34,9 @@ It picks a mode by itself: **Bootstrap** when `.opencode/skills/README.md` is ab
 
 ### Requirements
 
-- **OpenCode** — the skill writes `.opencode/skills/` and `AGENTS.md` and delegates to OpenCode agents. Other agents (Claude Code, Cursor, ...) can install the files, but the delegation will not work there.
-- **A `skills-editor` subagent** — user-defined, at `~/.config/opencode/agents/skills-editor.md`. Every skill body is delegated to it. It should research through `explore` subagents, write under `.opencode/skills/`, measure with `uvx ttok`, and keep `AGENTS.md` routing in sync. Without it, follow the workflow in `SKILL.md` manually.
-- **`agents-md-style` skill** — a fuller `skills-editor` setup loads it before any `AGENTS.md` edit; bundled in this repo, see below.
+- **OpenCode** — the skill writes `.opencode/skills/` and `AGENTS.md`, and its Bootstrap/Audit workflow fans out parallel subagent runs that write and verify skill bodies. Each run researches the source code first, writes under `.opencode/skills/`, measures with `uvx ttok`, and keeps `AGENTS.md` routing in sync. Other agents (Claude Code, Cursor, ...) can install the files, but the workflow will not work there.
+- **`agents-md-style` skill** — load it before any `AGENTS.md` edit; bundled in this repo, see below.
 - **`uv` / `uvx`** — token budgets are measured with `uvx ttok`.
-- **`explore`** — built into OpenCode; no setup needed.
 
 ## agents-md-style
 

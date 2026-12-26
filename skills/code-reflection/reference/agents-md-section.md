@@ -18,5 +18,5 @@ Irregular paths and symbol lookups: load `skill-index`.
 - Change code under a routed path: update its owner skill in the same change.
 - Add or remove a skill: update this table and the README skills list.
 - Size and shape rules live in `.opencode/skills/README.md`.
-- Use the `skills-editor` agent to write or revise skills.
+- Write or revise skills with a subagent run that researches the target source first and keeps the README list and routing table in sync.
 ````

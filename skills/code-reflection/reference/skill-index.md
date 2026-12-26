@@ -66,7 +66,7 @@ Two directions:
 
 ## References
 
-- `reference/path-to-owner.md`: forward routing. Load when the edited file is irregular or you want certainty before spawning `skills-editor`.
+- `reference/path-to-owner.md`: forward routing. Load when the edited file is irregular or you want certainty before spawning a writing run.
 - `reference/functions.md`: load when the user names a shared function: `parse_config`, `retry_request`, `get_secret`.
 - `reference/env-vars.md`: load when the user names an environment variable: `DATABASE_URL`, `LOG_LEVEL`.
 ```
@@ -80,7 +80,7 @@ Group by kind, matching the skill name prefixes. One line per owner skill: its p
 ```markdown
 # Path → owner skill
 
-Spawn `skills-editor` against the skill listed for the path you edited. Most routes follow the convention in `AGENTS.md`; this file is the exhaustive table.
+Spawn a writing run against the skill listed for the path you edited. Most routes follow the convention in `AGENTS.md`; this file is the exhaustive table.
 
 ## Commands
 
