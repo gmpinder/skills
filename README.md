@@ -36,14 +36,32 @@ It picks a mode by itself: **Bootstrap** when `.opencode/skills/README.md` is ab
 
 - **OpenCode** — the skill writes `.opencode/skills/` and `AGENTS.md` and delegates to OpenCode agents. Other agents (Claude Code, Cursor, ...) can install the files, but the delegation will not work there.
 - **A `skills-editor` subagent** — user-defined, at `~/.config/opencode/agents/skills-editor.md`. Every skill body is delegated to it. It should research through `explore` subagents, write under `.opencode/skills/`, measure with `uvx ttok`, and keep `AGENTS.md` routing in sync. Without it, follow the workflow in `SKILL.md` manually.
-- **`agents-md-style` skill** (optional) — a fuller `skills-editor` setup loads it before any `AGENTS.md` edit.
+- **`agents-md-style` skill** — a fuller `skills-editor` setup loads it before any `AGENTS.md` edit; bundled in this repo, see below.
 - **`uv` / `uvx`** — token budgets are measured with `uvx ttok`.
 - **`explore`** — built into OpenCode; no setup needed.
+
+## agents-md-style
+
+House style for writing and editing `AGENTS.md` rules: conflict scanning, imperative rule writing, and token budgets measured with `uvx ttok`. The skill advertises itself automatically — load it before creating or editing any `AGENTS.md`, including skill routing entries.
+
+### Install
+
+```bash
+npx skills add gmpinder/skills@agents-md-style
+```
+
+Add `-g` to install globally (user-level) instead of into the current project.
+
+### Requirements
+
+- **`uv` / `uvx`** — each rule is measured with `uvx ttok` before it is accepted.
 
 ## Layout
 
 ```text
 skills/
+├── agents-md-style/
+│   └── SKILL.md
 └── code-reflection/
     ├── SKILL.md
     └── reference/      # loaded on demand: boundaries, templates, index rules
