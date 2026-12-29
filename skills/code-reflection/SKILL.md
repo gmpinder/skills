@@ -1,7 +1,6 @@
 ---
 name: code-reflection
 description: Bootstrap or audit a repo's per-path skill set so the skills mirror the code.
-disable-model-invocation: true
 ---
 
 # Code reflection
